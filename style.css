@@ -1,0 +1,224 @@
+/* style.css - Cute Pink Theme for a small app */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;600;800&display=swap');
+
+:root{
+    --bg-1: #ffeef6;
+    --bg-2: #ffd9ec;
+    --pink-1: #ff9ccf;
+    --pink-2: #ff6fb8;
+    --accent: #ff4d9e;
+    --muted: #8b5b6e;
+    --glass: rgba(255,255,255,0.65);
+    --shadow: 0 8px 20px rgba(237,90,155,0.18);
+    --soft-shadow: 0 6px 14px rgba(0,0,0,0.06);
+    --radius: 16px;
+}
+
+/* Reset & base */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+    margin:0;
+    font-family: 'Nunito', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    background: linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 100%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:40px;
+    color:var(--muted);
+}
+
+/* Cute floating background dots */
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background-image:
+        radial-gradient(circle at 10% 20%, rgba(255,111,184,0.12) 0 40px, transparent 41px),
+        radial-gradient(circle at 80% 70%, rgba(255,156,207,0.10) 0 60px, transparent 61px),
+        radial-gradient(circle at 50% 10%, rgba(255,77,158,0.06) 0 90px, transparent 91px);
+    pointer-events:none;
+    z-index:0;
+}
+
+/* App card */
+.app{
+    position:relative;
+    z-index:1;
+    width:100%;
+    max-width:760px;
+    padding:28px;
+    border-radius:calc(var(--radius) + 8px);
+    background: linear-gradient(180deg, rgba(255,255,255,0.75), rgba(255,245,250,0.8));
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(6px) saturate(120%);
+    border: 1px solid rgba(255,255,255,0.6);
+    display:flex;
+    gap:18px;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+/* Header */
+.header{
+    flex:1 1 100%;
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+.logo{
+    width:68px;
+    height:68px;
+    border-radius:14px;
+    background: linear-gradient(135deg, var(--pink-1), var(--pink-2));
+    display:grid;
+    place-items:center;
+    color:#fff;
+    font-weight:800;
+    font-size:22px;
+    box-shadow: var(--soft-shadow);
+    transform: rotate(-8deg);
+}
+.title{
+    font-size:40px;
+    font-weight:800;
+    color:var(--pink-2);
+    line-height:1;
+    text-shadow: 0 2px 0 rgba(255,255,255,0.6);
+}
+
+.subtitle{
+    font-size:12px;
+    color:var(--pink-2);
+    opacity:0.95;
+}
+
+/* Dice area */
+.dice-area{
+    display:flex;
+    gap:14px;
+    align-items:center;
+    justify-content:center;
+    flex: 1 1 60%;
+    min-width:260px;
+}
+
+/* Individual dice style */
+.dice{
+    width:110px;
+    height:110px;
+    border-radius:18px;
+    background: linear-gradient(160deg, #fff 0%, rgba(255,237,245,0.9) 100%);
+    box-shadow: 0 10px 30px rgba(255,115,170,0.12), inset 0 -6px 18px rgba(255,200,230,0.6);
+    display:grid;
+    place-items:center;
+    font-size:34px;
+    color:var(--accent);
+    font-weight:800;
+    position:relative;
+    overflow:hidden;
+    transition:transform .28s cubic-bezier(.2,.9,.3,1), box-shadow .2s;
+}
+.dice:hover{ transform: translateY(-6px) rotate(-2deg); box-shadow: 0 18px 36px rgba(255,110,170,0.14); }
+
+/* Pips (dots) inside dice if used */
+.dots{
+    display:grid;
+    grid-template-columns: repeat(3,1fr);
+    gap:8px;
+    width:72%;
+    height:72%;
+    align-items:center;
+    justify-items:center;
+}
+.pip{
+    width:14px;
+    height:14px;
+    border-radius:50%;
+    background: linear-gradient(180deg, var(--accent), var(--pink-2));
+    box-shadow: 0 2px 6px rgba(255,110,170,0.28), inset 0 -2px 4px rgba(255,255,255,0.35);
+}
+
+/* Controls */
+.controls{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    flex: 1 1 35%;
+    justify-content:flex-end;
+    min-width:200px;
+}
+.roll-btn{
+    background: linear-gradient(180deg, var(--pink-1), var(--pink-2));
+    color:#fff;
+    border:none;
+    padding:12px 18px;
+    border-radius:12px;
+    font-weight:800;
+    letter-spacing:0.6px;
+    cursor:pointer;
+    box-shadow: 0 10px 26px rgba(255,95,160,0.18);
+    transition: transform .12s ease, box-shadow .12s ease, filter .12s;
+}
+.roll-btn:hover{ transform: translateY(-4px); filter:brightness(1.02); }
+.roll-btn:active{ transform: translateY(-1px) scale(.995); box-shadow: 0 6px 16px rgba(255,95,160,0.12); }
+.roll-btn:focus{ outline:3px solid rgba(255,111,184,0.22); outline-offset:3px; }
+
+/* Small input styles */
+.select, .num-input{
+    background:transparent;
+    border:1px dashed rgba(140,80,100,0.12);
+    padding:10px 12px;
+    border-radius:10px;
+    color:var(--muted);
+    font-weight:600;
+    min-width:64px;
+}
+.num-input::placeholder{
+    color: var(--pink-1);
+}
+.hint{
+    font-size:12px;
+    color:#8b5b6e;
+    opacity:0.9;
+}
+
+/* Floating heart accent */
+.heart{
+    position:absolute;
+    right:14px;
+    top:14px;
+    width:36px;
+    height:36px;
+    background: radial-gradient(circle at 30% 30%, #fff 0 20%, transparent 21%),
+                            linear-gradient(135deg, #ff6fb8 0%, #ff9ccf 100%);
+    clip-path: polygon(50% 85%, 15% 50%, 5% 25%, 25% 10%, 50% 28%, 75% 10%, 95% 25%, 85% 50%);
+    opacity:0.92;
+    transform: rotate(-20deg);
+    box-shadow: 0 8px 18px rgba(255,110,170,0.12);
+    pointer-events:none;
+    animation: floaty 4.6s ease-in-out infinite;
+}
+
+/* Animations */
+@keyframes floaty{
+    0%{ transform: translateY(0) rotate(-20deg); opacity:0.95; }
+    50%{ transform: translateY(-10px) rotate(-10deg); opacity:1; }
+    100%{ transform: translateY(0) rotate(-20deg); opacity:0.95; }
+}
+@keyframes pop{
+    0%{ transform: scale(.92); }
+    60%{ transform: scale(1.06); }
+    100%{ transform: scale(1); }
+}
+
+/* Small responsive tweaks */
+@media (max-width:640px){
+    .app{ padding:18px; gap:12px; }
+    .dice{ width:88px; height:88px; font-size:28px; border-radius:14px; }
+    .controls{ justify-content:center; flex-basis:100%; }
+    .header{ gap:10px; }
+    .title{ font-size:18px; }
+}
